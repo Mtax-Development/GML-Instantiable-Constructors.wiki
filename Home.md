@@ -1,6 +1,6 @@
 <div align="center"><h1>GameMaker Language Instantiable Constructors</h1></div>
 
-Welcome to the <b>GML Instantiable Constructors</b> Wiki! Here, you can find the updated documentation of the project and usage guides.<br>
+Welcome to the <b>GML Instantiable Constructors</b> Wiki! Here, you can find the documentation of the project and usage guides.<br>
 Please use the sidebar to navigate through the available information.
 
 <hr>
