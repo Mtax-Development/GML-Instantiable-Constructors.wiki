@@ -1,0 +1,22 @@
+This page contains directory listing that can be added to the [https://git-scm.com/docs/gitignore <code>.gitignore</code>] file in the main folder of a git repository. If done so, <b>GML Instantiable Constructors</b> files that have been included in a GameMaker project will be ignored while creating new commits. The main file of the GameMaker project will still expect these files to exist among the project files upon opening it, so they should either already exist in there or be imported after it is opened.
+
+This listing will be periodically updated after new directories are added into the <a href="https://github.com/Mtax-Development/GML-Instantiable-Constructors">repository</a>. A manual review and update is encouraged in cases it have not been updated yet after directories have been added.
+
+<h3>.gitignore</h3>
+<pre>
+## GML Instantiable Constructors
+# Object
+objects/*EventQueue/
+objects/Object/
+objects/InterfaceObject/
+objects/GlobalInputObject/
+objects/NetworkingObject/
+objects/TechnicalObject/
+
+# Constructor
+scripts/Instance/
+scripts/InterfaceInstance/
+scripts/GlobalInputInstance/
+scripts/NetworkingInstance/
+scripts/TechnicalInstance/
+</pre>
