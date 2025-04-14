@@ -148,8 +148,37 @@ As the above *Instantiable Constructor* relies on an `object` property to functi
 
 # Examples
 
+### Time tracker
+This example illustrates a single-purpose *constructor inheriting an Instantiable Constructor* that needs to execute each `Step` [Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Object_Events.htm) to operate. Normally, it would need to be fit into code of another [Object](https://manual.gamemaker.io/monthly/en/Quick_Start_Guide/Objects_And_Instances.htm) to be continuously executed, but for an *Instantiable Constructor* it is possible to operate on its own after simply being constructed anywhere in the project after `EventQueue` became operational.
+<pre>
+<a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm"><b>function</b></a> Time() : Instance() <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm"><b>constructor</b></a>
+{
+	priority = 1;
+	
+	<a href="https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Code_Editor_Properties/Editing_Code.htm"><b>#region</b></a> [Events]
+	
+		<a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Functions/Static_Variables.htm"><b>static</b></a> createEvent = <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm"><b>function</b></a>()
+		{
+			stepCount = 0;
+		}
+		
+		<a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Functions/Static_Variables.htm"><b>static</b></a> stepEvent = <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm"><b>function</b></a>()
+		{
+			++stepCount;
+		}
+		
+	<a href="https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Code_Editor_Properties/Editing_Code.htm"><b>#endregion</b></a>
+	
+	createInstance();
+}
+</pre>
+
+An *Instantiable Constructor* like this should be declared with a low priority, meaning it will be one of the earliest to execute, so *Instantiable Constructors* executing later can access its updated information.
+
+A feature [Object Assets](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Objects.htm) have is that they can be referred to directly, which is intended for use with *Singleton Objects*, where only one [Instance](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/Instances.htm) is created. That makes it possible to refer `ObjectName.variableName` from code as long as it its [Instance](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/Instances.htm) exists. This behavior can be reproduced for any kind of variable by using [**`globalvar`**](https://manual.gamemaker.io/monthly/en/index.htm#t=GameMaker_Language%2FGML_Overview%2FVariables%2FGlobal_Variables.htm&rhhlterm=globalvar). This way, any keyword that is not already in use can be registered as a globally accessible variable, without the need of the <code><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Global_Variables.htm">global</a>.</code> prefix. Instead, its name is written right after the [**`globalvar`**](https://manual.gamemaker.io/monthly/en/index.htm#t=GameMaker_Language%2FGML_Overview%2FVariables%2FGlobal_Variables.htm&rhhlterm=globalvar) keyword exactly once in the code base. Then, that registered variable can have values set to and read from it, in separate calls from its initial declaration.
+
 ### Moving and colliding instance
-This example illustrates how a *constructor inheriting an Instantiable Constructor* can be written. Following constructor operates simple code responsible for rendering, movement and collision. To execute it, construct it twice anywhere in project, after `EventQueue` became operational.
+Following constructor operates simple code responsible for rendering, movement and collision. To execute it, it can be constructed twice anywhere in the project after `EventQueue` became operational.
 <pre>
 <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm"><b>function</b></a> ExampleMovingInstance() : Instance() <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm"><b>constructor</b></a>
 {
@@ -249,35 +278,6 @@ This example illustrates how a *constructor inheriting an Instantiable Construct
 * The `createInstance()` [method](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm) is called. This will immediately create the [Instance](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/Instances.htm). Calling this [method](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm) can be omitted if a constructor is meant to be only constructed, but instantiated later.
 
 According to the implementation of `EventQueue`, the `instance` property is referred to and set as [scope](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Language_Features/with.htm) multiple times in above example. Hence, this programming paradigm is most effective when designed with manager constructors, which would use non-instance constructors to operate logic of each concept and render all results in one go. However, if it is a necessity for the project, the `EventQueue` can be also set up to instead execute in `instance` [scope](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Language_Features/with.htm), in which case its `base` *Instantiable Constructor* will become what will need to be specifically referenced.
-
-### Time tracker
-This example illustrates a single-purpose *constructor inheriting an Instantiable Constructor* that needs to execute each `Step` [Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Object_Events.htm) to operate. Normally, it would need to be fit into code of another [Object](https://manual.gamemaker.io/monthly/en/Quick_Start_Guide/Objects_And_Instances.htm) to be continuously executed, but for an *Instantiable Constructor* it is possible to operate on its own after simply being constructed anywhere after `EventQueue` became operational.
-<pre>
-<a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm"><b>function</b></a> Time() : Instance() <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm"><b>constructor</b></a>
-{
-	priority = 1;
-	
-	<a href="https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Code_Editor_Properties/Editing_Code.htm"><b>#region</b></a> [Events]
-	
-		<a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Functions/Static_Variables.htm"><b>static</b></a> createEvent = <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm"><b>function</b></a>()
-		{
-			stepCount = 0;
-		}
-		
-		<a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Functions/Static_Variables.htm"><b>static</b></a> stepEvent = <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm"><b>function</b></a>()
-		{
-			++stepCount;
-		}
-		
-	<a href="https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Code_Editor_Properties/Editing_Code.htm"><b>#endregion</b></a>
-	
-	createInstance();
-}
-</pre>
-
-An *Instantiable Constructor* like this should be declared with a low priority, meaning it will be one of the earliest to execute, so *Instantiable Constructors* executing later can access its updated information.
-
-A feature [Object Assets](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Objects.htm) have is that they can be referred to directly, which is intended for use with *Singleton Objects*, where only one [Instance](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/Instances.htm) is created. That makes it possible to refer `ObjectName.variableName` from code as long as it its [Instance](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/Instances.htm) exists. This behavior can be reproduced for any kind of variable by using [**`globalvar`**](https://manual.gamemaker.io/monthly/en/index.htm#t=GameMaker_Language%2FGML_Overview%2FVariables%2FGlobal_Variables.htm&rhhlterm=globalvar). This way, any keyword that is not already in use can be registered as a globally accessible variable, without the need of the <code><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Variables/Global_Variables.htm">global</a>.</code> prefix. Instead, its name is written right after the [**`globalvar`**](https://manual.gamemaker.io/monthly/en/index.htm#t=GameMaker_Language%2FGML_Overview%2FVariables%2FGlobal_Variables.htm&rhhlterm=globalvar) keyword exactly once in the code base. Then, that registered variable can have values set to and read from it, in separate calls from its initial declaration.
 
 # Expanding Implementation
 
